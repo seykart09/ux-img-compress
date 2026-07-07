@@ -1,0 +1,85 @@
+{
+  "name": "ux-img-compress",
+  "displayName": "ux-img-compress",
+  "description": "a tool to help engineers compress images to smaller sizes and convert extensions to webp",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.125.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "ux-img-compress.convert",
+        "title": "Compress & Convert to WebP"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "ux-img-compress.convert",
+          "when": "resourceExtname =~ /\\.(png|jpg|jpeg|tiff|gif|avif|webp)$/i",
+          "group": "2_workspace"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "UX Image Compress",
+      "properties": {
+        "ux-img-compress.quality": {
+          "type": "number", "default": 80, "minimum": 1, "maximum": 100,
+          "description": "WebP quality (1–100). Lower = smaller file."
+        },
+        "ux-img-compress.effort": {
+          "type": "number", "default": 4, "minimum": 0, "maximum": 6,
+          "description": "Encoding effort (0–6). Higher = smaller file, slower."
+        },
+        "ux-img-compress.lossless": {
+          "type": "boolean", "default": false,
+          "description": "Use lossless compression."
+        },
+        "ux-img-compress.deleteOriginal": {
+          "type": "boolean", "default": false,
+          "description": "Delete the source file after successful conversion."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "pnpm run package",
+    "compile": "pnpm run check-types && pnpm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "pnpm run check-types && pnpm run lint && node esbuild.js --production",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "pnpm run compile-tests && pnpm run compile && pnpm run lint",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "@types/vscode": "^1.125.0",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0",
+    "esbuild": "^0.28.1",
+    "eslint": "^10.5.0",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.61.1"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  },
+  "dependencies": {
+    "sharp": "^0.35.3"
+  }
+}
